@@ -22,3 +22,8 @@ def move_player(player, walls, coins):
     if target in coins:
         coins.remove(target)
         player.coins += 1
+
+
+def has_won(player, coins):
+    """The exit only works after all coins are collected."""
+    return player.position == EXIT and not coins
