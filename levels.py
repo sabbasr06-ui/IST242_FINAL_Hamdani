@@ -14,5 +14,28 @@ def make_level():
     walls = {(x, y) for y in range(ROWS) for x in range(COLS)}
     walls.remove(START)
 
-    # Remembers the route so I can back up when I reach a dead end.
+    # it will Remember the route so that I can back up when I reach a dead end.
     route = [START]
+
+    while route:
+        x, y = route[-1]
+        choices = []
+
+        # it looks two tiles away. The tile between them will become a passage.
+        for dx, dy in [(2, 0), (-2, 0), (0, 2), (0, -2)]:
+            nx, ny = x + dx, y + dy
+
+            inside_border = 0 < nx < COLS - 1 and 0 < ny < ROWS - 1
+            if inside_border and (nx, ny) in walls:
+                choices.append((nx, ny))
+
+        if not choices:
+            route.pop()  # Dead end: back up and try another direction.
+            continue
+
+        nx, ny = random.choice(choices)
+        between = ((x + nx) // 2, (y + ny) // 2)
+
+        walls.remove(between)
+        walls.remove((nx, ny))
+        route.append((nx, ny))
