@@ -48,3 +48,14 @@ def make_level():
     ]
     walls.difference_update(random.sample(shortcuts, min(5, len(shortcuts))))
 
+        # Do not put the coins under the player, a ghost, or the exit.
+    reserved = {START, EXIT, RED_START, PURPLE_START}
+    coin_spots = [
+        (x, y)
+        for y in range(1, ROWS - 1)
+        for x in range(1, COLS - 1)
+        if (x, y) not in walls and (x, y) not in reserved
+    ]
+
+    coins = set(random.sample(coin_spots, COIN_COUNT))
+    return walls, coins
