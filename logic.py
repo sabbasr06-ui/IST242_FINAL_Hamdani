@@ -36,3 +36,29 @@ def first_step_toward(start, target, walls, avoid=None):
     """Find the first step on a shortest path through the maze."""
     if start == target:
         return start
+
+    # it will Explore nearby tiles first. Each tile remembers the first
+    # step so the ghost would be able to take it to reach it.
+    queue = deque([start])
+    first_step = {start: start}
+
+    while queue:
+        tile = queue.popleft()
+
+        for direction in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+            neighbor = next_position(tile, direction)
+
+            if neighbor in walls or neighbor in first_step or neighbor == avoid:
+                continue
+
+            if tile == start:
+                first_step[neighbor] = neighbor
+            else:
+                first_step[neighbor] = first_step[tile]
+
+            if neighbor == target:
+                return first_step[neighbor]
+
+            queue.append(neighbor)
+
+    return start  # No open route, so stay put.
