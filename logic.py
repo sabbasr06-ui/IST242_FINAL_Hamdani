@@ -62,3 +62,24 @@ def first_step_toward(start, target, walls, avoid=None):
             queue.append(neighbor)
 
     return start  # No open route, so stay put.
+
+def move_enemy(enemy, player, walls):
+    # Purple would occasionally switches from chasing to flanking.
+    if enemy.can_flank and enemy.flank_steps == 0:
+        if player.direction != (0, 0) and random.random() < 0.15:
+            enemy.flank_steps = 5
+
+    if enemy.flank_steps > 0:
+        enemy.flank_steps -= 1
+        target = player.position
+
+        # Looks up to the three tiles ahead, stopping at a wall.
+        for _ in range(3):
+            ahead = next_position(target, player.direction)
+            if ahead in walls:
+                break
+            target = ahead
+
+        if target != player.position:
+            if enemy.position == target:
+                return  # if its Already ahead of the player: wait here.
