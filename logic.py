@@ -83,3 +83,15 @@ def move_enemy(enemy, player, walls):
         if target != player.position:
             if enemy.position == target:
                 return  # if its Already ahead of the player: wait here.
+
+            step = first_step_toward(
+                enemy.position, target, walls, avoid=player.position
+            )
+            if step != enemy.position:
+                enemy.position = step
+                return
+
+        # No useful shortcut here. Go back to chasing.
+        enemy.flank_steps = 0
+
+    enemy.position = first_step_toward(enemy.position, player.position, walls)
