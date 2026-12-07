@@ -31,3 +31,8 @@ def has_won(player, coins):
 def caught_player(player, enemies):
     """Check whether any ghost is on the player's tile."""
     return any(enemy.position == player.position for enemy in enemies)
+
+def first_step_toward(start, target, walls, avoid=None):
+    """Find the first step on a shortest path through the maze."""
+    if start == target:
+        return start
