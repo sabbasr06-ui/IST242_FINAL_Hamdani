@@ -39,3 +39,15 @@ def make_level():
         walls.remove(between)
         walls.remove((nx, ny))
         route.append((nx, ny))
+
+         # it will Open a few shortcuts so ghosts have alternate routes for flanking.
+    shortcuts = []
+    for x, y in walls:
+        if not (0 < x < COLS - 1 and 0 < y < ROWS - 1):
+            continue
+
+        # Only remove a wall if it can connect with the two existing paths.
+        if x % 2 == 0 and y % 2 == 1:
+            shortcuts.append((x, y))
+        elif x % 2 == 1 and y % 2 == 0:
+            shortcuts.append((x, y))
