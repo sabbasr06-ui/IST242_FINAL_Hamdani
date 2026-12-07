@@ -22,3 +22,12 @@ def draw_game(screen, font, player, walls, coins, enemies, won, lost):
     pygame.draw.rect(screen, exit_color, exit_box.inflate(-2, -2), 2)
     label = font.render("EXIT", True, exit_color)
     screen.blit(label, label.get_rect(center=exit_box.center))
+
+    for coin in coins:
+        pygame.draw.circle(screen, "gold", tile_rect(coin).center, 8)
+
+    # Draw the player.
+    head = tile_rect(player.position).inflate(-8, -8)
+    pygame.draw.rect(screen, "#74dfaa", head, border_radius=6)
+    for eye_x in (head.left + 7, head.right - 7):
+        pygame.draw.circle(screen, "#192832", (eye_x, head.top + 8), 2)
