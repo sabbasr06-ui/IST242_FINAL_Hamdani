@@ -9,3 +9,16 @@ WINDOW_SIZE = (COLS * TILE, ROWS * TILE + 56)
 def tile_rect(position):
     x, y = position
     return pygame.Rect(x * TILE, y * TILE, TILE, TILE)
+
+def draw_game(screen, font, player, walls, coins, enemies, won, lost):
+    screen.fill("#192832")
+
+    for wall in walls:
+        box = tile_rect(wall).inflate(-1, -1)
+        pygame.draw.rect(screen, "#526875", box)
+
+    exit_box = tile_rect(EXIT)
+    exit_color = "lightgreen" if not coins else "gray"
+    pygame.draw.rect(screen, exit_color, exit_box.inflate(-2, -2), 2)
+    label = font.render("EXIT", True, exit_color)
+    screen.blit(label, label.get_rect(center=exit_box.center))
