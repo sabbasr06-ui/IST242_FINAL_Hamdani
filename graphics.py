@@ -31,3 +31,35 @@ def draw_game(screen, font, player, walls, coins, enemies, won, lost):
     pygame.draw.rect(screen, "#74dfaa", head, border_radius=6)
     for eye_x in (head.left + 7, head.right - 7):
         pygame.draw.circle(screen, "#192832", (eye_x, head.top + 8), 2)
+
+        # Draw the ghosts.
+    for enemy in enemies:
+        if enemy.flank_steps > 0:
+            color = "hotpink"
+        elif enemy.can_flank:
+            color = "mediumpurple"
+        else:
+            color = "tomato"
+
+        body = tile_rect(enemy.position).inflate(-6, -6)
+        pygame.draw.rect(screen, color, body, border_radius=9)
+
+        for eye_x in (body.left + 8, body.right - 8):
+            eye = (eye_x, body.top + 10)
+            pygame.draw.circle(screen, "white", eye, 4)
+            pygame.draw.circle(screen, "black", eye, 2)
+
+            if lost:
+             message = "A ghost caught you! Press R for a new maze."
+            elif won:
+             message = "You escaped! Press R to play again."
+            elif not coins:
+             message = "Exit open! Go to the green EXIT tile."
+    else:
+        message = f"Coins: {player.coins}/{COIN_COUNT}  |  Collect all coins to open the exit."
+
+    board_bottom = ROWS * TILE
+    screen.blit(font.render(message, True, "white"), (10, board_bottom + 5))
+    controls = "Arrows / WASD: steer      R: new maze      Esc: quit"
+    screen.blit(font.render(controls, True, "lightgray"), (10, board_bottom + 29))
+    pygame.display.flip()
