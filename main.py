@@ -13,3 +13,17 @@ DIRECTIONS = {
 }
 
 GHOST_DELAY = 420  # Increase this number to make the ghosts slower.
+
+def run_game(screen, clock, font):
+    walls, coins = make_level()
+    player = Player(START)
+    enemies = [
+        Enemy(RED_START),
+        Enemy(PURPLE_START, can_flank=True),
+    ]
+
+    player_timer = 0
+    ghost_timer = 0
+    started = False
+    won = False
+    lost = False
