@@ -63,4 +63,24 @@ def run_game(screen, clock, font):
                         break
 
         draw_game(screen, font, player, walls, coins, enemies, won, lost)
+
+
+def main():
+    pygame.init()
+    screen = pygame.display.set_mode(WINDOW_SIZE)
+    pygame.display.set_caption("Coin Maze")
+    clock = pygame.time.Clock()
+    font = pygame.font.Font(None, 22)
+
+    play_again = True
+    while play_again:
+        play_again = run_game(screen, clock, font)
+
+    pygame.quit()
+
+
+if __name__ == "__main__":
+    main()
+
+    
                 
