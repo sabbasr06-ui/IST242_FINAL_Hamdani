@@ -43,3 +43,24 @@ def run_game(screen, clock, font):
                 if event.key in DIRECTIONS and not (won or lost):
                     player.direction = DIRECTIONS[event.key]
                     started = True
+            
+            if started and not (won or lost):
+             player_timer += elapsed
+            ghost_timer += elapsed
+
+            if player_timer >= player.move_delay():
+                player_timer = 0
+                move_player(player, walls, coins)
+                lost = caught_player(player, enemies)
+                won = not lost and has_won(player, coins)
+
+            if ghost_timer >= GHOST_DELAY and not (won or lost):
+                ghost_timer = 0
+                for enemy in enemies:
+                    move_enemy(enemy, player, walls)
+                    if enemy.position == player.position:
+                        lost = True
+                        break
+
+        draw_game(screen, font, player, walls, coins, enemies, won, lost)
+                
