@@ -1,5 +1,5 @@
 import random
-from collection import deque
+from collections import deque
 
 from levels import EXIT
 
