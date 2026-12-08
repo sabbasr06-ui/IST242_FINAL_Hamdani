@@ -27,3 +27,19 @@ def run_game(screen, clock, font):
     started = False
     won = False
     lost = False
+
+    while True:
+        elapsed = clock.tick(60)
+
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                return False
+
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE:
+                    return False
+                if event.key == pygame.K_r:
+                    return True  # Tell main() to start a fresh round.
+                if event.key in DIRECTIONS and not (won or lost):
+                    player.direction = DIRECTIONS[event.key]
+                    started = True
