@@ -23,7 +23,7 @@ def run_game(screen, clock, font):
     ]
 
     player_timer = 0
-    ghost_timer = 0
+    ghost_timer = -3000
     started = False
     won = False
     lost = False
