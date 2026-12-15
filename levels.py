@@ -50,6 +50,12 @@ def make_level():
         and x % 2 != y % 2
     ]
     walls.difference_update(random.sample(shortcuts, min(5, len(shortcuts))))
+    #create extra escape routes around ghosts
+    for cx, cy in [START, EXIT, RED_START, PURPLE_START]:
+        for x in range(cx -1, cx +2):
+            for y in range(cy -1, cy +2):
+                if 0 < x < COLS - 1 and 0 < y < ROWS - 1:
+                    walls.discard((x, y))
 
         # Do not put the coins under the player, a ghost, or the exit.
     reserved = {START, EXIT, RED_START, PURPLE_START}
