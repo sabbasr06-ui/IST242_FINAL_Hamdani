@@ -18,7 +18,7 @@ def draw_game(screen, font, player, walls, coins, enemies, won, lost):
         pygame.draw.rect(screen, "#526875", box)
 
     exit_box = tile_rect(EXIT)
-    exit_color = "lightgreen" if not coins else "gray"
+    exit_color = "lightgreen" 
     pygame.draw.rect(screen, exit_color, exit_box.inflate(-2, -2), 2)
     label = font.render("EXIT", True, exit_color)
     screen.blit(label, label.get_rect(center=exit_box.center))
@@ -52,9 +52,9 @@ def draw_game(screen, font, player, walls, coins, enemies, won, lost):
             if lost:
              message = "A ghost caught you! Press R for a new maze."
             elif won:
-             message = "You escaped! Press R to play again."
-            elif not coins:
-             message = "Exit open! Go to the green EXIT tile."
+             message = f"You win! Score: {player.coins * 10}.| Press R to play again with a new maze."
+            else:
+             message = f"Score: {player.coins * 10}. | Collect coins or reach the exit to win!"
     else:
         message = f"Coins: {player.coins}/{COIN_COUNT}  |  Collect all coins to open the exit."
 
