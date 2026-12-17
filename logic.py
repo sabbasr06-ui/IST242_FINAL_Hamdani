@@ -20,8 +20,9 @@ def move_player(player, walls, coins):
     player.position = target
 
     if target in coins:
-        coins.remove(target)
-        player.coins += 1
+        player.coins += coins[target]
+        player.score += 1
+        del coins[target]  
 
 
 def has_won(player, coins):

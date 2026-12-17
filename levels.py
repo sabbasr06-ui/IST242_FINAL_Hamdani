@@ -66,5 +66,9 @@ def make_level():
         if (x, y) not in walls and (x, y) not in reserved
     ]
 
-    coins = set(random.sample(coin_spots, COIN_COUNT))
+    # generate different coin values
+    coins = {}
+
+    for position in random.sample(coin_spots, COIN_COUNT):
+        coins[position] = random.choices([10,25,50], weights=[60, 30, 10])[0]
     return walls, coins
