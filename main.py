@@ -24,6 +24,7 @@ def run_game(screen, clock, font):
 
     player_timer = 0
     ghost_timer = -3000
+    next_direction = (0, 0)
     started = False
     won = False
     lost = False
@@ -41,7 +42,7 @@ def run_game(screen, clock, font):
                 if event.key == pygame.K_r:
                     return True  # Tell main() to start a fresh round.
                 if event.key in DIRECTIONS and not (won or lost):
-                    player.direction = DIRECTIONS[event.key]
+                    next_direction = DIRECTIONS[event.key]
                     started = True
             
             if started and not (won or lost):
@@ -50,6 +51,16 @@ def run_game(screen, clock, font):
 
             if player_timer >= player.move_delay():
                 player_timer = 0
+
+                # get current player position
+                x, y = player.position
+
+                # gets its requested direction
+                dx, dy = next_direction
+
+                #check if the requeste is open
+                if (x + dx, y + dy) not in walls:
+                    player.direction = next_direction
                 move_player(player, walls, coins)
                 lost = caught_player(player, enemies)
                 won = not lost and has_won(player, coins)
