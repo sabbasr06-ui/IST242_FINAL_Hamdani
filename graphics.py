@@ -23,8 +23,10 @@ def draw_game(screen, font, player, walls, coins, enemies, won, lost):
     label = font.render("EXIT", True, exit_color)
     screen.blit(label, label.get_rect(center=exit_box.center))
 
-    for coin in coins:
-        pygame.draw.circle(screen, "gold", tile_rect(coin).center, 8)
+   # different coin colors
+    coin_colors = {10: "gold", 25: "silver", 50: "orange"}
+    for position, value in coins.items():
+       pygame.draw.circle(screen, coin_colors[value], tile_rect(position).center, 9)
 
     # Draw the player.
     head = tile_rect(player.position).inflate(-8, -8)
