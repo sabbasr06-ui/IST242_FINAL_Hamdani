@@ -62,9 +62,14 @@ def run_game(screen, clock, font):
                 if (x + dx, y + dy) not in walls:
                     player.direction = next_direction
                 move_player(player, walls, coins)
-                lost = caught_player(player, enemies)
-                won = not lost and has_won(player, coins)
 
+                if has_won(player, coins):
+                    won = True
+                    player.direction = (0, 0)
+                    print("You win! Press R to play again.")
+
+                else:
+                    lost = caught_player(player, enemies)
             if ghost_timer >= GHOST_DELAY and not (won or lost):
                 ghost_timer = 0
                 for enemy in enemies:

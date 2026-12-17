@@ -26,7 +26,7 @@ def move_player(player, walls, coins):
 
 def has_won(player, coins):
     """The exit only works after all coins are collected."""
-    return player.position == EXIT and not coins
+    return player.position == EXIT
 
 def caught_player(player, enemies):
     """Check whether any ghost is on the player's tile."""
